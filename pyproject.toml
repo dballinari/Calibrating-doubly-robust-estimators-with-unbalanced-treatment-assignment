@@ -7,7 +7,7 @@ name = "calibrated-dml"
 dynamic = ["version"]
 description = "Calibrated doubly robust (DML/AIPW) estimators of average treatment effects under unbalanced treatment assignment."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = "BSD-3-Clause"
 license-files = ["LICENSE"]
 authors = [{ name = "Daniele Ballinari" }]
