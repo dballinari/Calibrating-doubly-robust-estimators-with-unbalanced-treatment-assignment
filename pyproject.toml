@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "calibrated-dml"
+dynamic = ["version"]
+description = "Calibrated doubly robust (DML/AIPW) estimators of average treatment effects under unbalanced treatment assignment."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Daniele Ballinari" }]
+keywords = ["causal inference", "double machine learning", "doubly robust", "AIPW", "treatment effects", "propensity score"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "numpy>=1.22",
+    "scipy>=1.8",
+    "scikit-learn>=1.1",
+]
+
+[project.optional-dependencies]
+simulation = ["pandas>=1.4", "tqdm>=4.60"]
+test = ["pytest>=7"]
+
+[project.urls]
+Paper = "https://arxiv.org/abs/2403.01585"
+Repository = "https://github.com/dballinari/Calibrating-doubly-robust-estimators-with-unbalanced-treatment-assignment"
+
+[tool.hatch.version]
+path = "src/calibrated_dml/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/calibrated_dml"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/calibrated_dml", "tests", "README.md", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
