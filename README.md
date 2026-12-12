@@ -5,11 +5,12 @@
 [![PyPI](https://img.shields.io/pypi/v/calibrated-dml)](https://pypi.org/project/calibrated-dml/)
 [![Python versions](https://img.shields.io/pypi/pyversions/calibrated-dml)](https://pypi.org/project/calibrated-dml/)
 [![License: BSD-3-Clause](https://img.shields.io/badge/license-BSD--3--Clause-blue)](https://github.com/dballinari/Calibrating-doubly-robust-estimators-with-unbalanced-treatment-assignment/blob/main/LICENSE)
+[![DOI](https://img.shields.io/badge/DOI-10.1016%2Fj.econlet.2024.111838-blue)](https://doi.org/10.1016/j.econlet.2024.111838)
 [![arXiv](https://img.shields.io/badge/arXiv-2403.01585-b31b1b)](https://arxiv.org/abs/2403.01585)
 
 Calibrated doubly robust (DML / AIPW) estimators of the average treatment effect when the treatment assignment is unbalanced, i.e. when very few (or very many) units are treated.
 
-This package implements the method of the paper ["Calibrating doubly-robust estimators with unbalanced treatment assignment"](https://arxiv.org/abs/2403.01585). In each cross-fitting fold, the propensity score model is trained on a balanced sample obtained by under-sampling the majority treatment group, and its predictions are then calibrated back to the original treatment share. This keeps the estimated propensity scores away from zero and stabilises the inverse probability weights.
+This package implements the method of the paper ["Calibrating doubly-robust estimators with unbalanced treatment assignment"](https://doi.org/10.1016/j.econlet.2024.111838), *Economics Letters* 241 (2024), 111838 ([preprint](https://arxiv.org/abs/2403.01585)). In each cross-fitting fold, the propensity score model is trained on a balanced sample obtained by under-sampling the majority treatment group, and its predictions are then calibrated back to the original treatment share. This keeps the estimated propensity scores away from zero and stabilises the inverse probability weights.
 
 ## Installation
 
@@ -89,12 +90,19 @@ To try a release first, run the `release` workflow manually from the Actions tab
 
 ## Citation
 
+If you use this package, please cite:
+
+> Ballinari, D. (2024). Calibrating doubly-robust estimators with unbalanced treatment assignment. *Economics Letters*, 241, 111838. https://doi.org/10.1016/j.econlet.2024.111838
+
 ```bibtex
 @article{ballinari2024calibrating,
   title   = {Calibrating doubly-robust estimators with unbalanced treatment assignment},
   author  = {Ballinari, Daniele},
-  journal = {arXiv preprint arXiv:2403.01585},
-  year    = {2024}
+  journal = {Economics Letters},
+  volume  = {241},
+  pages   = {111838},
+  year    = {2024},
+  doi     = {10.1016/j.econlet.2024.111838}
 }
 ```
 

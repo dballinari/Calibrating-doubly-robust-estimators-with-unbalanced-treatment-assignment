@@ -33,7 +33,8 @@ simulation = ["pandas>=1.4", "tqdm>=4.60"]
 test = ["pytest>=7", "pytest-cov>=4"]
 
 [project.urls]
-Paper = "https://arxiv.org/abs/2403.01585"
+Paper = "https://doi.org/10.1016/j.econlet.2024.111838"
+Preprint = "https://arxiv.org/abs/2403.01585"
 Repository = "https://github.com/dballinari/Calibrating-doubly-robust-estimators-with-unbalanced-treatment-assignment"
 
 [tool.hatch.version]

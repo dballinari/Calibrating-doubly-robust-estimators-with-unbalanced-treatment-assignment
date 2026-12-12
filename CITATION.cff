@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "calibrated-dml"
+type: software
+authors:
+  - family-names: Ballinari
+    given-names: Daniele
+license: BSD-3-Clause
+repository-code: "https://github.com/dballinari/Calibrating-doubly-robust-estimators-with-unbalanced-treatment-assignment"
+url: "https://pypi.org/project/calibrated-dml/"
+preferred-citation:
+  type: article
+  title: "Calibrating doubly-robust estimators with unbalanced treatment assignment"
+  authors:
+    - family-names: Ballinari
+      given-names: Daniele
+  journal: "Economics Letters"
+  volume: 241
+  start: 111838
+  year: 2024
+  doi: "10.1016/j.econlet.2024.111838"
