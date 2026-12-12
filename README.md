@@ -83,3 +83,7 @@ pytest
   year    = {2024}
 }
 ```
+
+## License
+
+BSD 3-Clause, see [LICENSE](LICENSE).

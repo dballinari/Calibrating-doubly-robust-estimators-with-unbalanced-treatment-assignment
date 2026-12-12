@@ -8,6 +8,8 @@ dynamic = ["version"]
 description = "Calibrated doubly robust (DML/AIPW) estimators of average treatment effects under unbalanced treatment assignment."
 readme = "README.md"
 requires-python = ">=3.9"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
 authors = [{ name = "Daniele Ballinari" }]
 keywords = ["causal inference", "double machine learning", "doubly robust", "AIPW", "treatment effects", "propensity score"]
 classifiers = [
@@ -37,7 +39,7 @@ path = "src/calibrated_dml/__init__.py"
 packages = ["src/calibrated_dml"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/calibrated_dml", "tests", "README.md", "pyproject.toml"]
+include = ["src/calibrated_dml", "tests", "README.md", "LICENSE", "pyproject.toml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
