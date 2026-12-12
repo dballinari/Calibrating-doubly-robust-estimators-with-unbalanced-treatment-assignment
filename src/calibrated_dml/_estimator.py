@@ -35,7 +35,8 @@ class DoublyRobustATE(BaseEstimator):
     treatment group. Its predictions are then mapped back to the original
     treatment share with :func:`calibrate_propensity`. This is the estimator
     proposed in Ballinari (2024), "Calibrating doubly-robust estimators with
-    unbalanced treatment assignment" (https://arxiv.org/abs/2403.01585), and
+    unbalanced treatment assignment", Economics Letters 241, 111838
+    (https://doi.org/10.1016/j.econlet.2024.111838), and
     it stabilises the estimator when few units are treated (or few are not).
 
     With ``undersample=False`` the class is a standard cross-fitted AIPW
