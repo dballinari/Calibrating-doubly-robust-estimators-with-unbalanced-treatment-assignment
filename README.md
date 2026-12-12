@@ -1,8 +1,89 @@
-# Calibrating doubly-robust estimators with unbalanced treatment assignment - Simulation
-Code to replicate the simulation study in the paper ["Calibrating doubly-robust estimators with unbalanced treatment assignment"](https://arxiv.org/abs/2403.01585).
+# calibrated-dml
 
-The code implements two different simulations strategies:
-- **Simulation 1**: Synthetic DGP
-- **Simulation 2**: Empirical Monte Carlo Study
+Calibrated doubly robust (DML / AIPW) estimators of the average treatment effect when the treatment assignment is unbalanced, i.e. when very few (or very many) units are treated.
 
-When the argument `--data_path` is `None`, the code will run the synthetic DGP simulation. Otherwise, it will run the empirical Monte Carlo study. The data used in the empirical Monte Carlo study is obtained from https://doi.org/10.23662/FORS-DS-1203-1.
+This package implements the method of the paper ["Calibrating doubly-robust estimators with unbalanced treatment assignment"](https://arxiv.org/abs/2403.01585). In each cross-fitting fold, the propensity score model is trained on a balanced sample obtained by under-sampling the majority treatment group, and its predictions are then calibrated back to the original treatment share. This keeps the estimated propensity scores away from zero and stabilises the inverse probability weights.
+
+## Installation
+
+```bash
+pip install calibrated-dml
+```
+
+or, from a clone of this repository:
+
+```bash
+pip install -e .
+```
+
+## Quick start
+
+```python
+from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
+from calibrated_dml import DoublyRobustATE, make_synthetic_data
+
+X, w, y = make_synthetic_data(n=2000, share_treated=0.05, random_state=0)  # true ATE = 1
+
+est = DoublyRobustATE(
+    outcome_model=RandomForestRegressor(min_samples_leaf=5),
+    propensity_model=RandomForestClassifier(min_samples_leaf=5),
+    n_folds=2,
+    undersample=True,   # the calibrated estimator; False gives standard DML
+    random_state=0,
+).fit(y, w, X)
+
+est.ate_, est.stderr_, est.conf_int(alpha=0.05)
+```
+
+Any scikit-learn compatible regressor and classifier (with `predict_proba`) can be used. Separate models for the treated and control outcomes can be given with `outcome_model` and `outcome_model_control`. After fitting, the out-of-fold nuisance predictions (`mu1_`, `mu0_`, `propensity_`) and the doubly robust pseudo-outcomes (`scores_`) are available.
+
+See [`examples/quickstart.py`](examples/quickstart.py) for a comparison with standard DML.
+
+### Building blocks
+
+The steps of the estimator are also exposed as functions:
+
+| Function | Purpose |
+| --- | --- |
+| `undersample_majority(y, w, X)` / `undersample_indices(w)` | Balanced sub-sample by under-sampling the majority treatment group |
+| `calibrate_propensity(p, ratio)` | Map propensity scores from the balanced sample back to the original treatment share |
+| `aipw_scores(y, w, mu1, mu0, propensity, clip, normalize)` | Doubly robust pseudo-outcomes |
+| `mean_and_standard_error(scores)` | ATE estimate and its standard error |
+| `make_folds(n, n_folds)` | Random cross-fitting folds |
+| `make_synthetic_data(n, p, share_treated, sigma)` | Synthetic DGP of the paper (true ATE = 1) |
+
+## Replicating the paper's simulation study
+
+The simulation code lives in [`simulation/`](simulation) and uses the package. It implements two strategies:
+
+- **Simulation 1**: synthetic DGP
+- **Simulation 2**: empirical Monte Carlo study
+
+```bash
+pip install -e ".[simulation]"
+python simulation/run_simulation.py --num_simulations 100 --share_treated 0.1
+```
+
+When `--data_path` is not given, the synthetic DGP is used. Otherwise the empirical Monte Carlo study is run on the CSV file, which must contain the columns `y`, `w` and `X0, ..., X{p-1}`. The data used in the paper is available at https://doi.org/10.23662/FORS-DS-1203-1. Results are saved to `results/` as `.npz` files, and a bias / RMSE / coverage table is printed. Installing `scikit-learn-intelex` speeds up the random forests on Intel CPUs and is used automatically when present.
+
+## Development
+
+```bash
+pip install -e ".[test]"
+pytest
+```
+
+## Citation
+
+```bibtex
+@article{ballinari2024calibrating,
+  title   = {Calibrating doubly-robust estimators with unbalanced treatment assignment},
+  author  = {Ballinari, Daniele},
+  journal = {arXiv preprint arXiv:2403.01585},
+  year    = {2024}
+}
+```
+
+## License
+
+BSD 3-Clause, see [LICENSE](LICENSE).
