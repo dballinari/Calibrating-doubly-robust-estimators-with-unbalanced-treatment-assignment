@@ -17,5 +17,41 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: pip install -e ".[test]"
-      - run: pytest
+      - run: pytest --cov=calibrated_dml --cov-report=term-missing --cov-report=json
       - run: python examples/quickstart.py
+      - name: Upload coverage report
+        if: matrix.python-version == '3.13'
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage.json
+
+  coverage-badge:
+    # Publishes the coverage percentage to the `badges` branch, read by the README badge.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: coverage
+      - name: Write badge JSON
+        run: |
+          python - <<'PY'
+          import json
+          pct = json.load(open("coverage.json"))["totals"]["percent_covered"]
+          color = "brightgreen" if pct >= 90 else "green" if pct >= 80 else "yellow" if pct >= 70 else "orange" if pct >= 60 else "red"
+          json.dump({"schemaVersion": 1, "label": "coverage", "message": f"{pct:.0f}%", "color": color}, open("/tmp/coverage-badge.json", "w"))
+          PY
+      - name: Push to badges branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch origin badges; then git checkout -B badges FETCH_HEAD; else git checkout --orphan badges && git rm -rfq .; fi
+          cp /tmp/coverage-badge.json coverage.json
+          git add coverage.json
+          git diff --cached --quiet || git commit -m "Update coverage badge [skip ci]"
+          git push origin badges
