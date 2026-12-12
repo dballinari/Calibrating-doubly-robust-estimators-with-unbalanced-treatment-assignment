@@ -4,7 +4,7 @@
 [![coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/dballinari/Calibrating-doubly-robust-estimators-with-unbalanced-treatment-assignment/badges/coverage.json)](https://github.com/dballinari/Calibrating-doubly-robust-estimators-with-unbalanced-treatment-assignment/actions/workflows/tests.yml)
 [![PyPI](https://img.shields.io/pypi/v/calibrated-dml)](https://pypi.org/project/calibrated-dml/)
 [![Python versions](https://img.shields.io/pypi/pyversions/calibrated-dml)](https://pypi.org/project/calibrated-dml/)
-[![License: BSD-3-Clause](https://img.shields.io/badge/license-BSD--3--Clause-blue)](LICENSE)
+[![License: BSD-3-Clause](https://img.shields.io/badge/license-BSD--3--Clause-blue)](https://github.com/dballinari/Calibrating-doubly-robust-estimators-with-unbalanced-treatment-assignment/blob/main/LICENSE)
 [![arXiv](https://img.shields.io/badge/arXiv-2403.01585-b31b1b)](https://arxiv.org/abs/2403.01585)
 
 Calibrated doubly robust (DML / AIPW) estimators of the average treatment effect when the treatment assignment is unbalanced, i.e. when very few (or very many) units are treated.
@@ -44,7 +44,7 @@ est.ate_, est.stderr_, est.conf_int(alpha=0.05)
 
 Any scikit-learn compatible regressor and classifier (with `predict_proba`) can be used. Separate models for the treated and control outcomes can be given with `outcome_model` and `outcome_model_control`. After fitting, the out-of-fold nuisance predictions (`mu1_`, `mu0_`, `propensity_`) and the doubly robust pseudo-outcomes (`scores_`) are available.
 
-See [`examples/quickstart.py`](examples/quickstart.py) for a comparison with standard DML.
+See [`examples/quickstart.py`](https://github.com/dballinari/Calibrating-doubly-robust-estimators-with-unbalanced-treatment-assignment/blob/main/examples/quickstart.py) for a comparison with standard DML.
 
 ### Building blocks
 
@@ -61,7 +61,7 @@ The steps of the estimator are also exposed as functions:
 
 ## Replicating the paper's simulation study
 
-The simulation code lives in [`simulation/`](simulation) and uses the package. It implements two strategies:
+The simulation code lives in [`simulation/`](https://github.com/dballinari/Calibrating-doubly-robust-estimators-with-unbalanced-treatment-assignment/tree/main/simulation) and uses the package. It implements two strategies:
 
 - **Simulation 1**: synthetic DGP
 - **Simulation 2**: empirical Monte Carlo study
@@ -80,6 +80,13 @@ pip install -e ".[test]"
 pytest
 ```
 
+### Releasing
+
+1. Bump `__version__` in `src/calibrated_dml/__init__.py` and merge to `main`.
+2. Create a GitHub release with tag `v<version>` (e.g. `v0.1.0`). The `release` workflow tests, builds and publishes to PyPI.
+
+To try a release first, run the `release` workflow manually from the Actions tab with target `testpypi`.
+
 ## Citation
 
 ```bibtex
@@ -93,4 +100,4 @@ pytest
 
 ## License
 
-BSD 3-Clause, see [LICENSE](LICENSE).
+BSD 3-Clause, see [LICENSE](https://github.com/dballinari/Calibrating-doubly-robust-estimators-with-unbalanced-treatment-assignment/blob/main/LICENSE).
