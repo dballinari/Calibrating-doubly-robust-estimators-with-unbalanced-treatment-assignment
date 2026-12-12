@@ -13,6 +13,10 @@ license-files = ["LICENSE"]
 authors = [{ name = "Daniele Ballinari" }]
 keywords = ["causal inference", "double machine learning", "doubly robust", "AIPW", "treatment effects", "propensity score"]
 classifiers = [
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3",
     "Intended Audience :: Science/Research",
     "Topic :: Scientific/Engineering :: Mathematics",
@@ -26,7 +30,7 @@ dependencies = [
 
 [project.optional-dependencies]
 simulation = ["pandas>=1.4", "tqdm>=4.60"]
-test = ["pytest>=7"]
+test = ["pytest>=7", "pytest-cov>=4"]
 
 [project.urls]
 Paper = "https://arxiv.org/abs/2403.01585"

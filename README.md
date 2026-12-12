@@ -1,5 +1,12 @@
 # calibrated-dml
 
+[![tests](https://github.com/dballinari/Calibrating-doubly-robust-estimators-with-unbalanced-treatment-assignment/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/dballinari/Calibrating-doubly-robust-estimators-with-unbalanced-treatment-assignment/actions/workflows/tests.yml)
+[![coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/dballinari/Calibrating-doubly-robust-estimators-with-unbalanced-treatment-assignment/badges/coverage.json)](https://github.com/dballinari/Calibrating-doubly-robust-estimators-with-unbalanced-treatment-assignment/actions/workflows/tests.yml)
+[![PyPI](https://img.shields.io/pypi/v/calibrated-dml)](https://pypi.org/project/calibrated-dml/)
+[![Python versions](https://img.shields.io/pypi/pyversions/calibrated-dml)](https://pypi.org/project/calibrated-dml/)
+[![License: BSD-3-Clause](https://img.shields.io/badge/license-BSD--3--Clause-blue)](LICENSE)
+[![arXiv](https://img.shields.io/badge/arXiv-2403.01585-b31b1b)](https://arxiv.org/abs/2403.01585)
+
 Calibrated doubly robust (DML / AIPW) estimators of the average treatment effect when the treatment assignment is unbalanced, i.e. when very few (or very many) units are treated.
 
 This package implements the method of the paper ["Calibrating doubly-robust estimators with unbalanced treatment assignment"](https://arxiv.org/abs/2403.01585). In each cross-fitting fold, the propensity score model is trained on a balanced sample obtained by under-sampling the majority treatment group, and its predictions are then calibrated back to the original treatment share. This keeps the estimated propensity scores away from zero and stabilises the inverse probability weights.
